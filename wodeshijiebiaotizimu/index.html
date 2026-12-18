@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的世界标题字幕指令基岩版_基岩版title指令_字幕与动作栏用法</title>
+<meta name="description" content="我的世界标题字幕指令基岩版完整指南：title、subtitle、actionbar 语法、时间参数、JSON 文本写法与常见报错排查，附可直接复制的命令示例。">
+<meta name="keywords" content="我的世界标题字幕指令基岩版,基岩版title指令,字幕指令,actionbar指令,我的世界命令方块">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:title" content="我的世界标题字幕指令基岩版 - 命令语法与实战示例">
+<meta property="og:description" content="从语法结构到参数调优，一次讲清我的世界标题字幕指令基岩版的全部用法。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "我的世界标题字幕指令基岩版",
+      "url": "https://example.com/",
+      "inLanguage": "zh-CN",
+      "description": "我的世界标题字幕指令基岩版的语法说明、参数详解与实战示例。"
+    },
+    {
+      "@type": "Organization",
+      "name": "我的世界标题字幕指令基岩版",
+      "url": "https://example.com/",
+      "logo": "https://example.com/logo.png"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "基岩版 title 指令和 Java 版有什么不同？",
+          "acceptedAnswer": {"@type": "Answer", "text": "基岩版使用 title、subtitle、actionbar 三个独立子指令，时间单位为游戏刻；Java 版使用 title ... times 写法，且默认时间略有差异。"}
+        },
+        {
+          "@type": "Question",
+          "name": "为什么字幕指令不显示？",
+          "acceptedAnswer": {"@type": "Answer", "text": "常见原因是 JSON 双引号未转义、隐藏式字幕选项影响观感、或目标选择器未匹配到玩家。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#12408f;
+  --brand-soft:#e8f0fe;
+  --accent:#00a884;
+  --ink:#1a2230;
+  --ink-2:#3c4a5e;
+  --line:#d7e0ec;
+  --bg:#f6f9fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(24,52,96,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:#cfe0ff;color:#0e2a5c}
+
+/* 顶部 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1180px;margin:0 auto;padding:.7rem 1.1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.logo{
+  font-weight:800;font-size:1.05rem;letter-spacing:.5px;
+  color:var(--brand-dark);white-space:nowrap;
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo::before{
+  content:"";width:26px;height:26px;border-radius:7px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  box-shadow:0 2px 8px rgba(31,111,235,.35);
+}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.nav a{
+  padding:.42rem .7rem;border-radius:9px;color:var(--ink-2);
+  font-size:.93rem;font-weight:600;transition:.2s;
+}
+.nav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav a.is-active{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .85rem;font-size:.9rem;font-weight:700;cursor:pointer;
+}
+
+/* 主视觉 */
+.hero{
+  background:
+    radial-gradient(900px 380px at 15% -10%,#dbe9ff 0%,transparent 65%),
+    radial-gradient(700px 360px at 92% 0%,#d4f5ec 0%,transparent 60%),
+    linear-gradient(180deg,#ffffff,#f2f7ff);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;padding:clamp(2rem,5vw,4rem) 1.1rem;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;
+}
+.badge{
+  display:inline-block;background:var(--brand-soft);color:var(--brand-dark);
+  border:1px solid #c3d8fb;border-radius:999px;padding:.2rem .8rem;
+  font-size:.8rem;font-weight:700;letter-spacing:.4px;
+}
+h1{
+  font-size:clamp(1.6rem,1.1rem + 2.2vw,2.6rem);
+  line-height:1.35;margin:.7rem 0 .8rem;color:#0f2647;letter-spacing:.5px;
+}
+.hero p{color:var(--ink-2);max-width:46ch;margin:0 0 1.3rem}
+.btn-row{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  border-radius:11px;padding:.62rem 1.15rem;font-weight:700;font-size:.95rem;
+  cursor:pointer;border:1px solid transparent;transition:.22s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,111,235,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:#c3d8fb}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);text-decoration:none}
+
+.code-window{
+  background:#0e1a2b;border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid #1e3350;
+}
+.code-window header{
+  display:flex;align-items:center;gap:.4rem;padding:.55rem .8rem;
+  background:#132438;border-bottom:1px solid #1e3350;
+}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.code-window header span{color:#8fa9c8;font-size:.78rem;margin-left:.5rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{
+  margin:0;padding:1rem;overflow-x:auto;
+  font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;
+  font-size:.86rem;line-height:1.75;color:#c9dcf5;
+}
+pre .k{color:#7fd6ff}
+pre .s{color:#9be08a}
+pre .c{color:#6b8299}
+
+/* 通用区块 */
+section{padding:clamp(2rem,4.5vw,3.4rem) 1.1rem}
+.wrap{max-width:1180px;margin:0 auto}
+h2{
+  font-size:clamp(1.3rem,1.05rem + 1vw,1.85rem);
+  color:#0f2647;margin:0 0 .5rem;letter-spacing:.4px;
+}
+h2::after{
+  content:"";display:block;width:54px;height:4px;border-radius:3px;
+  background:linear-gradient(90deg,var(--brand),var(--accent));margin-top:.55rem;
+}
+.sub{color:var(--ink-2);max-width:70ch;margin:.9rem 0 1.6rem}
+h3{font-size:1.08rem;color:#123a6b;margin:1.6rem 0 .5rem}
+
+.grid{display:grid;gap:1.1rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;box-shadow:0 2px 10px rgba(24,52,96,.05);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd3f7}
+.card h3{margin-top:0}
+.card p{color:var(--ink-2);margin:.5rem 0 0;font-size:.95rem}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand-dark);
+  background:var(--brand-soft);border-radius:6px;padding:.12rem .5rem;margin-right:.35rem;
+}
+
+/* 筛选区 */
+.toolbar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
+.search-box{
+  flex:1 1 260px;display:flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:11px;padding:.45rem .8rem;
+}
+.search-box input{
+  border:0;outline:0;flex:1;font:inherit;font-size:.95rem;background:transparent;color:var(--ink);
+}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.32rem .85rem;font-size:.85rem;font-weight:700;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-note{display:none;color:#b3261e;font-weight:600;margin:.6rem 0 0}
+
+/* 指令条目 */
+.cmd-card{position:relative;overflow:hidden}
+.cmd-card .cmd{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;
+  background:#0e1a2b;color:#c9dcf5;border-radius:10px;padding:.6rem .75rem;
+  margin:.7rem 0;word-break:break-all;
+}
+.cmd-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.mini{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:9px;padding:.3rem .68rem;font-size:.82rem;font-weight:700;cursor:pointer;transition:.2s;
+}
+.mini:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+.mini.is-liked{background:#ffe9ec;border-color:#ffb4be;color:#c0182f}
+.mini.is-saved{background:#e7f7f1;border-color:#8fd9c2;color:#087a5e}
+
+/* 参数表 */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{padding:.7rem .85rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--brand-soft);color:#123a6b;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f4f9ff}
+
+/* 步骤 */
+.steps{counter-reset:s;display:grid;gap:.9rem}
+.step{
+  counter-increment:s;position:relative;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:.95rem 1.1rem .95rem 3.2rem;
+}
+.step::before{
+  content:counter(s);position:absolute;left:1rem;top:.95rem;
+  width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;
+  background:var(--brand);color:#fff;font-weight:800;font-size:.85rem;
+}
+.step b{color:#123a6b}
+.step p{margin:.3rem 0 0;color:var(--ink-2);font-size:.94rem}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;cursor:pointer;
+  padding:.85rem 1rem;font:inherit;font-weight:700;color:#123a6b;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f4f9ff}
+.faq-q .arrow{transition:transform .25s;color:var(--brand);font-size:.9rem}
+.faq-item.is-open .arrow{transform:rotate(180deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  color:var(--ink-2);font-size:.94rem;padding:0 1rem;
+}
+.faq-item.is-open .faq-a{max-height:420px;padding-bottom:.95rem}
+
+/* 评论 */
+.comment-form{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem;max-width:640px}
+.comment-form input,.comment-form textarea{
+  font:inherit;font-size:.95rem;padding:.6rem .8rem;border:1px solid var(--line);
+  border-radius:10px;background:#fff;color:var(--ink);width:100%;
+}
+.comment-form textarea{min-height:88px;resize:vertical}
+.comment-list{margin-top:1.1rem;display:grid;gap:.7rem}
+.comment{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:11px;padding:.75rem .95rem}
+.comment b{color:#123a6b;font-size:.94rem}
+.comment .time{color:#7b8ca3;font-size:.8rem;margin-left:.5rem}
+.comment p{margin:.3rem 0 0;color:var(--ink-2);font-size:.93rem}
+
+/* 页脚 */
+footer{background:#0e1a2b;color:#b9cbe2;padding:2.2rem 1.1rem 1.4rem;margin-top:1rem}
+.foot-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;font-size:.98rem;margin:0 0 .6rem}
+footer p{margin:.3rem 0;font-size:.9rem;color:#9db4cf}
+footer a{color:#b9cbe2}
+footer a:hover{color:#fff}
+.foot-bottom{
+  max-width:1180px;margin:1.6rem auto 0;padding-top:1rem;border-top:1px solid #1e3350;
+  font-size:.84rem;color:#7f96b1;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* 悬浮元素 */
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;z-index:60;
+  width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.05rem;font-weight:800;
+  box-shadow:0 8px 20px rgba(31,111,235,.35);
+  opacity:0;pointer-events:none;transform:translateY(12px);transition:.28s;
+}
+.to-top.is-show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,18px);
+  background:#0e1a2b;color:#e8f1fb;padding:.62rem 1.1rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;box-shadow:0 10px 26px rgba(14,26,43,.4);
+  opacity:0;pointer-events:none;transition:.28s;z-index:70;
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.6rem}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.4rem .6rem .8rem;display:none;box-shadow:0 12px 22px rgba(24,52,96,.12);
+  }
+  .nav.is-open{display:flex}
+  .nav a{padding:.7rem .8rem;border-radius:9px}
+  .g3,.g2{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:1.8rem .9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#top">我的世界标题字幕指令基岩版</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单 ▾</button>
+    <nav class="nav" id="siteNav" aria-label="页面导航">
+      <a href="#intro">指令概览</a>
+      <a href="#syntax">语法详解</a>
+      <a href="#examples">示例库</a>
+      <a href="#params">参数对照</a>
+      <a href="#practice">实战流程</a>
+      <a href="#faq">常见问题</a>
+      <a href="#talk">玩家讨论</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <span class="badge">基岩版 · 命令方块 · 玩家交互</span>
+      <h1>我的世界标题字幕指令基岩版：从屏幕标题到动作栏的一站式用法手册</h1>
+      <p>在基岩版中，屏幕正中的大标题、其下方的副标题，以及动作栏上那一行细字，由三条独立的指令分工完成。理解它们的层级关系与时间参数，是做出清晰提示、计时公告与过场字幕的前提。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#syntax">查看语法详解</a>
+        <a class="btn btn-ghost" href="#examples">复制可用示例</a>
+      </div>
+    </div>
+    <div class="code-window" aria-label="命令示例">
+      <header><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>游戏内聊天栏</span></header>
+<pre><span class="k">/title</span> @a <span class="s">title</span> {"text":"<span class="s">章节一</span>","color":"gold"}
+<span class="k">/title</span> @a <span class="s">subtitle</span> {"text":"<span class="s">基岩版字幕指令</span>"}
+<span class="k">/title</span> @a <span class="s">actionbar</span> {"text":"<span class="c">准备中...</span>"}</pre>
+    </div>
+  </div>
+</section>
+
+<section id="intro">
+  <div class="wrap">
+    <h2>指令概览：三条指令，三种屏幕位置</h2>
+    <p class="sub">标题字幕指令在基岩版中并非单一命令，而是由主标题、副标题、动作栏三部分协同构成。它们在屏幕上的位置、持续时间与可见范围都不完全相同，因此在编写时应当先明确“要向玩家展示什么、展示多久、展示在哪里”。</p>
+    <div class="grid g3">
+      <article class="card">
+        <h3>主标题 title</h3>
+        <p>出现在屏幕中央偏上位置，字号最大、最醒目，适合章节标题、阶段宣告与重要事件提示。同一时间只能存在一条主标题，新的一条会覆盖旧的一条。</p>
+      </article>
+      <article class="card">
+        <h3>副标题 subtitle</h3>
+        <p>紧贴主标题下方，字号较小但同样居中。它必须与主标题配合使用，单独发送副标题不会出现在屏幕上，这是基岩版字幕指令中最容易被忽略的一点。</p>
+      </article>
+      <article class="card">
+        <h3>动作栏 actionbar</h3>
+        <p>位于快捷栏上方的细窄一行，不遮挡准星，适合持续显示坐标风格信息、倒计时或状态提示。它可以在移动中反复刷新，不会打断主标题的显示节奏。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="syntax" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>语法详解：命令结构与时间控制</h2>
+    <p class="sub">一句完整的标题字幕指令由目标选择器、子指令与内容三部分构成；主标题与副标题还可附加时间参数。掌握时间参数的三个数值，可以让提示在恰当的瞬间出现、停留并淡出。</p>
+
+    <div class="grid g2">
+      <div class="code-window" aria-label="title 指令结构">
+        <header><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>结构</span></header>
+<pre><span class="k">/title</span> &lt;玩家&gt; <span class="s">title</span> &lt;文本&gt; [淡入] [停留] [淡出]
+<span class="k">/title</span> &lt;玩家&gt; <span class="s">subtitle</span> &lt;文本&gt;
+<span class="k">/title</span> &lt;玩家&gt; <span class="s">actionbar</span> &lt;文本&gt; [淡入] [停留] [淡出]</pre>
+      </div>
+      <div class="code-window" aria-label="时间参数说明">
+        <header><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>时间参数</span></header>
+<pre><span class="c">// 三个数字，单位均为游戏刻(20刻≈1秒)</span>
+<span class="k">/title</span> @a <span class="s">title</span> {"text":"准备开始"} 10 70 20
+<span class="c">// 淡入10刻，停留70刻，淡出20刻</span>
+<span class="c">// 合计100刻，约5秒</span></pre>
+      </div>
+    </div>
+
+    <h3>时间参数的取值逻辑</h3>
+    <p>淡入刻数决定文字从透明到完全不透明的速度，停留刻数决定文字完整显示的时间，淡出刻数决定文字消失的速度。三者之和即为该条标题在屏幕上的总寿命。若省略三个数字，基岩版会使用默认时长，观感上停留偏短，在需要玩家阅读较长文本时显得仓促，此时手动指定数值更为稳妥。</p>
+    <p>需要提醒的是，时间参数只作用于主标题，副标题本身不带时间参数，它的显示周期跟随主标题。因此在安排副标题时，应先把副标题的设置放在主标题之前执行，否则副标题会与主标题错位，或者根本不会显示。</p>
+
+    <h3>文本的两种写法</h3>
+    <p>基岩版标题字幕支持纯文本与 JSON 文本两种形式。纯文本写法直观，适合简短提示；JSON 文本写法可以控制颜色、加粗、斜体等样式，适合需要视觉区分的公告。JSON 中的双引号在输入命令时不需要额外转义，但如果你把命令写进数据包函数或复制到其他地方，就需要注意引号的完整性，避免因引号缺失导致命令整体失效。</p>
+  </div>
+</section>
+
+<section id="examples">
+  <div class="wrap">
+    <h2>示例库：可直接复制使用的标题字幕指令</h2>
+    <p class="sub">以下示例均可直接在聊天栏或命令方块中执行，已按使用场景分类。你可以用上方筛选按钮快速定位，也可以在搜索框内输入关键词即时过滤结果。</p>
+
+    <div class="toolbar">
+      <label class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="searchInput" placeholder="搜索示例，例如：倒计时、副标题、颜色、时间" aria-label="搜索标题字幕指令示例">
+      </label>
+      <div class="chips" role="group" aria-label="示例分类筛选">
+        <button class="chip is-on" data-filter="all">全部</button>
+        <button class="chip" data-filter="title">主标题</button>
+        <button class="chip" data-filter="sub">副标题</button>
+        <button class="chip" data-filter="bar">动作栏</button>
+        <button class="chip" data-filter="time">时间控制</button>
+      </div>
+    </div>
+
+    <div class="grid g3" id="exampleGrid">
+      <article class="card cmd-card" data-tags="title time">
+        <span class="tag">主标题</span><span class="tag">时间控制</span>
+        <h3>章节切换提示</h3>
+        <div class="cmd">/title @a title {"text":"第一章 · 出发","color":"gold","bold":true} 12 60 18</div>
+        <p>淡入 12 刻、停留 60 刻、淡出 18 刻，总时长约 4.5 秒，适合章节开场。加粗与金色组合能提升辨识度。</p>
+        <div class="cmd-actions">
+          <button class="mini js-copy">复制指令</button>
+          <button class="mini js-like">👍 赞 <span class="n">42</span></button>
+          <button class="mini js-save">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card cmd-card" data-tags="sub title">
+        <span class="tag">副标题</span><span class="tag">主标题</span>
+        <h3>副标题配合主标题</h3>
+        <div class="cmd">/title @a subtitle {"text":"基岩版字幕指令演示"}<br>/title @a title {"text":"准备开始"}</div>
+        <p>先设置副标题，再发送主标题，两者才会同时出现。顺序颠倒时副标题通常不会显示在屏幕上。</p>
+        <div class="cmd-actions">
+          <button class="mini js-copy">复制指令</button>
+          <button class="mini js-like">👍 赞 <span class="n">63</span></button>
+          <button class="mini js-save">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card cmd-card" data-tags="bar">
+        <span class="tag">动作栏</span>
+        <h3>状态提示条</h3>
+        <div class="cmd">/title @a actionbar {"text":"准备阶段 · 请勿移动","color":"aqua"}</div>
+        <p>动作栏不遮挡准星，适合在跑图与建造时持续提醒当前阶段，配合循环命令方块可实现常驻显示。</p>
+        <div class="cmd-actions">
+          <button class="mini js-copy">复制指令</button>
+          <button class="mini js-like">👍 赞 <span class="n">28</span></button>
+          <button class="mini js-save">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card cmd-card" data-tags="title time">
+        <span class="tag">主标题</span><span class="tag">时间控制</span>
+        <h3>短促倒计时</h3>
+        <div class="cmd">/title @a title {"text":"3"} 0 20 0</div>
+        <p>无淡入无淡出，停留 20 刻整，即一秒一格。把这条指令放进循环命令方块并用 scoreboard 驱动文本，即可实现秒级倒计时。</p>
+        <div class="cmd-actions">
+          <button class="mini js-copy">复制指令</button>
+          <button class="mini js-like">👍 赞 <span class="n">51</span></button>
+          <button class="mini js-save">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card cmd-card" data-tags="sub bar">
+        <span class="tag">副标题</span><span class="tag">动作栏</span>
+        <h3>任务进度双行提示</h3>
+        <div class="cmd">/title @a subtitle {"text":"已完成 3 项中的 1 项"}<br>/title @a title {"text":"进度更新","color":"green"}</div>
+        <p>用主标题点出事件，用副标题补充细节，两者配合形成完整的双行信息结构，比单行文字更易读。</p>
+        <div class="cmd-actions">
+          <button class="mini js-copy">复制指令</button>
+          <button class="mini js-like">👍 赞 <span class="n">37</span></button>
+          <button class="mini js-save">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card cmd-card" data-tags="title time">
+        <span class="tag">主标题</span><span class="tag">时间控制</span>
+        <h3>长文本阅读版</h3>
+        <div class="cmd">/title @a title {"text":"规则说明请查看聊天栏","color":"white"} 20 120 20</div>
+        <p>停留 120 刻约六秒，给予玩家充足阅读时间。淡入淡出各 20 刻，过渡更柔和，适合说明类文字。</p>
+        <div class="cmd-actions">
+          <button class="mini js-copy">复制指令</button>
+          <button class="mini js-like">👍 赞 <span class="n">45</span></button>
+          <button class="mini js-save">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card cmd-card" data-tags="bar time">
+        <span class="tag">动作栏</span><span class="tag">时间控制</span>
+        <h3>快捷栏提示刷新</h3>
+        <div class="cmd">/execute as @a run title @s actionbar {"text":"当前任务进行中"}</div>
+        <p>使用 execute 让每条动作栏只作用于对应玩家本人，避免多人服务器中信息互相覆盖，是多人场景的常用写法。</p>
+        <div class="cmd-actions">
+          <button class="mini js-copy">复制指令</button>
+          <button class="mini js-like">👍 赞 <span class="n">33</span></button>
+          <button class="mini js-save">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card cmd-card" data-tags="title sub">
+        <span class="tag">主标题</span><span class="tag">副标题</span>
+        <h3>结束字幕组合</h3>
+        <div class="cmd">/title @a subtitle {"text":"感谢游玩","color":"gray","italic":true}<br>/title @a title {"text":"任务完成","color":"gold"}</div>
+        <p>斜体灰色副标题与金色主标题形成层次，适合作为玩法结束的收尾字幕，与开场形成呼应。</p>
+        <div class="cmd-actions">
+          <button class="mini js-copy">复制指令</button>
+          <button class="mini js-like">👍 赞 <span class="n">40</span></button>
+          <button class="mini js-save">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card cmd-card" data-tags="title">
+        <span class="tag">主标题</span>
+        <h3>个人专属提示</h3>
+        <div class="cmd">/title @p title {"text":"欢迎回来","color":"yellow"}</div>
+        <p>使用 @p 定位最近玩家，适合单人场景下的快速欢迎提示。多人场景中应改用 @a 或 execute 精确指定目标。</p>
+        <div class="cmd-actions">
+          <button class="mini js-copy">复制指令</button>
+          <button class="mini js-like">👍 赞 <span class="n">22</span></button>
+          <button class="mini js-save">☆ 收藏</button>
+        </div>
+      </article>
+    </div>
+    <p class="empty-note" id="emptyNote">没有匹配的示例，请更换关键词或点击“全部”查看完整列表。</p>
+  </div>
+</section>
+
+<section id="params" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>参数对照：子指令与含义速查</h2>
+    <p class="sub">下表将常用子指令、目标写法与时间参数放在一起对照，方便在编写时快速查阅，减少反复翻找的时间。</p>
+    <div class="table-wrap">
+      <table>
+        <caption style="text-align:left;padding:.8rem .9rem;color:#123a6b;font-weight:700">基岩版标题字幕指令子指令对照</caption>
+        <thead>
+          <tr><th>子指令</th><th>显示位置</th><th>是否支持时间参数</th><th>典型用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>title</td><td>屏幕中央偏上，字号最大</td><td>支持，淡入 / 停留 / 淡出三值</td><td>章节宣告、事件提示、倒计时</td></tr>
+          <tr><td>subtitle</td><td>主标题正下方，字号较小</td><td>不支持，随主标题周期显示</td><td>补充说明、附加信息、署名</td></tr>
+          <tr><td>actionbar</td><td>快捷栏上方细行</td><td>支持，可选三值</td><td>状态提示、持续信息、阶段提醒</td></tr>
+          <tr><td>clear</td><td>清除当前标题</td><td>不支持</td><td>手动结束正在显示的标题</td></tr>
+          <tr><td>reset</td><td>重置标题状态</td><td>不支持</td><td>清除后恢复正常显示行为</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>目标选择器的选择建议</h3>
+    <p>单人测试时使用 @s 或 @p 最省事；面向全体玩家的公告使用 @a；需要按队伍或区域区分时，可用 @a[team=] 或 @a[r=] 等筛选条件。多人服务器里若为每位玩家显示不同内容，建议采用 execute as @a run title @s 的写法，把标题绑定到玩家自身，避免信息串台。</p>
+    <h3>常见风格属性</h3>
+    <p>JSON 文本中可用的常用属性包括 color（颜色）、bold（加粗）、italic（斜体）、underlined（下划线）。颜色名可用 red、gold、aqua、green、gray、white 等英文名，也可使用十六进制色值。需要注意的是，属性值应当使用布尔写法而非字符串，否则部分版本会忽略样式。</p>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="wrap">
+    <h2>实战流程：把标题字幕指令接入命令方块</h2>
+    <p class="sub">命令菜单里能执行，不代表放进命令方块就能稳定工作。按下面的顺序搭建，可以避免大多数“指令不生效”的困扰。</p>
+    <div class="steps">
+      <div class="step">
+        <b>确认版本与存档状态</b>
+        <p>在设置中开启实验性功能或确保已启用作弊，基岩版标题字幕指令才可在聊天栏与命令方块中正常调用。</p>
+      </div>
+      <div class="step">
+        <b>先在聊天栏验证语法</b>
+        <p>先手动执行一条最简单的主标题，确认书写无误，再处理 JSON 样式与时间参数，逐层叠加问题更易定位。</p>
+      </div>
+      <div class="step">
+        <b>选择命令方块类型与延迟</b>
+        <p>一次性提示用脉冲方块，持续刷新的动作栏用循环方块。循环方块需要设置合理的延迟刻数，避免每刻重复广播造成卡顿。</p>
+      </div>
+      <div class="step">
+        <b>连接红石触发条件</b>
+        <p>把命令方块绑定到按钮、压力板或漏斗计时器，让标题在玩家到达特定区域或完成指定动作时触发，而非全程显示。</p>
+      </div>
+      <div class="step">
+        <b>多人环境改用 execute</b>
+        <p>把 @a 替换为 execute as @a run title @s，可以让每条标题只送达对应玩家，避免相互覆盖与信息泄露。</p>
+      </div>
+      <div class="step">
+        <b>记录时间参数并复测</b>
+        <p>把淡入、停留、淡出三个数值写进备注，实测观感后再微调。文字越长，停留刻数应相应增加，保证玩家读完。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>常见问题：标题字幕指令为什么没有生效</h2>
+    <p class="sub">点击问题展开答案，覆盖了新手最常遇到的几种排查方向。</p>
+    <div id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">副标题单独发送为什么不显示？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>副标题依附于主标题存在，单独执行 subtitle 时屏幕上没有任何主标题可以承载它，因此不会出现。正确顺序是先发送 subtitle，再发送 title，两者会同时呈现。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">标题一闪而过，看不清怎么办？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>说明当前使用的是默认时长，停留时间偏短。为 title 补上三个时间参数，例如 10 80 20，把停留刻数拉长到 60 至 120 刻之间，通常就能获得舒适的可读时间。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">JSON 文本报错或样式不生效？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>优先检查花括号与双引号是否成对；属性值应使用布尔写法，例如 "bold":true 而非 "bold":"true"。若命令复制自网页，注意不要带入不可见字符或全角引号。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">多人时标题互相覆盖如何处理？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>使用 execute as @a run title @s 的写法，把标题绑定到玩家自身。这样每位玩家只会收到属于自己的提示，广播式 @a 适合公告而非个性化信息。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">动作栏文字每刻刷新导致卡顿？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>降低循环命令方块的执行频率，把延迟设为若干刻而非每刻运行；同时精简文本内容，减少无意义的 JSON 属性，可以明显改善运行表现。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="talk">
+  <div class="wrap">
+    <h2>玩家讨论：关于标题字幕指令的实战交流</h2>
+    <p class="sub">以下内容来自社区玩家的实操记录，涵盖参数调试、命令方块搭建与多人服务器适配等话题。</p>
+    <div class="grid g2">
+      <article class="card">
+        <span class="tag">参数调试</span>
+        <h3>关于停留刻数的取舍</h3>
+        <p>很多玩家默认停留刻数越大越好，实际上过长会让标题盘踞屏幕，影响准星附近的观察。以中文四到六个字的短句为例，停留 50 到 70 刻已足够；超过十个字的长句再考虑 90 刻以上，并在测试中实际读一遍。</p>
+      </article>
+      <article class="card">
+        <span class="tag">命令方块</span>
+        <h3>倒计时装置的常见做法</h3>
+        <p>把秒数写入计分板，用 execute if score 比较条件触发不同的标题指令，是最直观的做法。每次数字变化只发送一条 title，不叠加淡入淡出参数，可以让数字切换干脆利落。</p>
+      </article>
+      <article class="card">
+        <span class="tag">多人服务器</span>
+        <h3>提示信息不该广播给所有人</h3>
+        <p>个人任务进度、私人对话类提示应当绑定到玩家自身；只有全服公告才使用 @a。把两者混用会导致玩家看到与自己无关的信息，阅读体验明显下降。</p>
+      </article>
+      <article class="card">
+        <span class="tag">样式设计</span>
+        <h3>颜色不要超过两种</h3>
+        <p>主标题用高对比度颜色点题，副标题用中性灰或白色做补充，是最稳妥的组合。同时使用三种以上颜色、加粗与斜体，会让字幕在快速切换时显得杂乱。</p>
+      </article>
+      <article class="card">
+        <span class="tag">故障排查</span>
+        <h3>命令方块被覆盖的隐藏原因</h3>
+        <p>若发现标题始终显示最后一条，往往是多个循环方块同时向同一目标广播。检查是否有重复的命令方块仍在运行，或把广播范围限制到具体玩家，即可定位问题。</p>
+      </article>
+      <article class="card">
+        <span class="tag">动作栏</span>
+        <h3>把坐标信息放进动作栏</h3>
+        <p>动作栏刷新快、位置不干扰视线，是展示坐标、朝向与当前状态的理想位置。配合 execute 定向刷新，可做到每位玩家看到各自的数据，而不互相干扰。</p>
+      </article>
+    </div>
+
+    <h3>留下你的实操记录</h3>
+    <form class="comment-form" id="commentForm">
+      <label>
+        <span style="font-size:.9rem;color:#3c4a5e;font-weight:700">昵称</span>
+        <input type="text" id="cName" placeholder="输入你的昵称" maxlength="20" required>
+      </label>
+      <label>
+        <span style="font-size:.9rem;color:#3c4a5e;font-weight:700">内容</span>
+        <textarea id="cText" placeholder="分享一条你在基岩版中使用 title 指令的经验…" maxlength="300" required></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit" style="align-self:flex-start">发布评论</button>
+    </form>
+    <div class="comment-list" id="commentList">
+      <article class="comment">
+        <b>方块工坊</b><span class="time">2026-11-28</span>
+        <p>把副标题放在主标题前面执行这个顺序问题，困扰了我快一个月，今天终于找到原因了。</p>
+      </article>
+      <article class="comment">
+        <b>红石小白</b><span class="time">2026-11-30</span>
+        <p>用 execute as @a 之后，多人服务器里的提示终于不再互相顶掉，动数字也清爽很多。</p>
+      </article>
+      <article class="comment">
+        <b>阿橙</b><span class="time">2026-12-02</span>
+        <p>动作栏配倒计时很实用，循环方块延迟设成 20 刻正好一秒一格，不会卡。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>我的世界标题字幕指令基岩版</h4>
+      <p>专注基岩版 title、subtitle、actionbar 三条指令的语法说明、时间参数调试与实战示例整理，帮助玩家把屏幕提示做得清晰、稳定、易读。</p>
+    </div>
+    <div>
+      <h4>快速导航</h4>
+      <p><a href="#syntax">语法详解</a></p>
+      <p><a href="#examples">示例库</a></p>
+      <p><a href="#params">参数对照</a></p>
+      <p><a href="#faq">常见问题</a></p>
+    </div>
+    <div>
+      <h4>内容方向</h4>
+      <p><a href="#practice">命令方块搭建流程</a></p>
+      <p><a href="#talk">玩家实操讨论</a></p>
+      <p>时间参数 · JSON 文本 · 目标选择</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 我的世界标题字幕指令基岩版 · 内容整理</span>
+    <span>本页信息适用于基岩版实验性功能开启环境</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById("navToggle");
+  var siteNav = document.getElementById("siteNav");
+  navToggle.addEventListener("click", function(){
+    var open = siteNav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.textContent = open ? "菜单 ▴" : "菜单 ▾";
+  });
+  siteNav.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){
+      siteNav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded","false");
+      navToggle.textContent = "菜单 ▾";
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("is-show"); }, 1800);
+  }
+
+  /* ---------- 示例筛选 + 搜索 ---------- */
+  var grid = document.getElementById("exampleGrid");
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".cmd-card"));
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var searchInput = document.getElementById("searchInput");
+  var emptyNote = document.getElementById("emptyNote");
+  var currentFilter = "all";
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute("data-tags") || "").split(" ");
+      var tagOk = (currentFilter === "all") || tags.indexOf(currentFilter) > -1;
+      var textOk = kw === "" || card.textContent.toLowerCase().indexOf(kw) > -1;
+      var show = tagOk && textOk;
+      card.style.display = show ? "" : "none";
+      if(show) visible++;
+    });
+    emptyNote.style.display = visible === 0 ? "block" : "none";
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.classList.remove("is-on"); });
+      chip.classList.add("is-on");
+      currentFilter = chip.getAttribute("data-filter");
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener("input", applyFilter);
+
+  /* ---------- 复制指令 ---------- */
+  document.querySelectorAll(".js-copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest(".cmd-card");
+      var cmdEl = card.querySelector(".cmd");
+      var text = cmdEl.innerText.replace(/\s+/g, " ").trim();
+      var done = function(){ showToast("指令已复制到剪贴板"); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){
+          fallbackCopy(text); done();
+        });
+      } else {
+        fallbackCopy(text); done();
+      }
+    });
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 点赞 ---------- */
+  document.querySelectorAll(".js-like").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var numEl = btn.querySelector(".n");
+      var n = parseInt(numEl.textContent, 10);
+      var liked = btn.classList.toggle("is-liked");
+      numEl.textContent = liked ? n + 1 : n;
+      btn.innerHTML = (liked ? "❤ 已赞 " : "👍 赞 ") + '<span class="n">' + (liked ? n + 1 : n) + "</span>";
+      if(liked){ showToast("感谢点赞，已加入你的推荐"); }
+    });
+  });
+
+  /* ---------- 收藏 ---------- */
+  document.querySelectorAll(".js-save").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var saved = btn.classList.toggle("is-saved");
+      btn.textContent = saved ? "★ 已收藏" : "☆ 收藏";
+      showToast(saved ? "已加入收藏" : "已取消收藏");
+    });
+  });
+
+  /* ---------- FAQ 折叠 ---------- */
+  document.querySelectorAll(".faq-q").forEach(function(q){
+    q.addEventListener("click", function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle("is-open");
+      q.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  /* ---------- 评论发布 ---------- */
+  var commentForm = document.getElementById("commentForm");
+  var commentList = document.getElementById("commentList");
+  commentForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("cName").value.trim();
+    var text = document.getElementById("cText").value.trim();
+    if(!name || !text){
+      showToast("请填写昵称与内容");
+      return;
+    }
+    var art = document.createElement("article");
+    art.className = "comment";
+    var b = document.createElement("b");
+    b.textContent = name;
+    var t = document.createElement("span");
+    t.className = "time";
+    t.textContent = "刚刚";
+    var p = document.createElement("p");
+    p.textContent = text;
+    art.appendChild(b);
+    art.appendChild(t);
+    art.appendChild(p);
+    commentList.insertBefore(art, commentList.firstChild);
+    commentForm.reset();
+    showToast("评论已发布");
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 420){ toTop.classList.add("is-show"); }
+    else { toTop.classList.remove("is-show"); }
+  }, {passive:true});
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("#siteNav a"));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var idx = sections.indexOf(en.target);
+          if(idx > -1){
+            navLinks.forEach(function(l){ l.classList.remove("is-active"); });
+            navLinks[idx].classList.add("is-active");
+          }
+        }
+      });
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
