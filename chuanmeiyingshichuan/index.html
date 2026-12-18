@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>传媒影视传媒官网入口_影视传媒公司官方网站_影视制作发行服务</title>
+<meta name="description" content="传媒影视传媒官网入口，了解影视传媒公司官网的服务、案例、团队与最新资讯，提供影视制作、发行、宣传和IP孵化一站式服务。">
+<meta name="keywords" content="传媒影视传媒官网入口,影视传媒,影视制作,影视发行,影视宣传">
+<meta name="theme-color" content="#12243f">
+<link rel="canonical" href="https://www.example-media.com/">
+<style>
+:root{
+  --c-primary:#173a6b;
+  --c-primary-2:#0f5d8c;
+  --c-accent:#e08a2c;
+  --c-accent-2:#f5b14e;
+  --c-ink:#1a2233;
+  --c-ink-2:#3d4859;
+  --c-muted:#6a7789;
+  --c-line:#dfe5ec;
+  --c-bg:#f4f7fa;
+  --c-card:#ffffff;
+  --c-dark:#12243f;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,36,63,.10);
+  --shadow-sm:0 4px 14px rgba(18,36,63,.08);
+  --maxw:1180px;
+  --font: "PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--c-ink);
+  background:var(--c-bg);line-height:1.75;font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;font-weight:700;letter-spacing:.01em}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+:focus-visible{outline:3px solid var(--c-accent);outline-offset:3px;border-radius:6px}
+.container{width:min(92%,var(--maxw));margin-inline:auto}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--c-accent);color:#fff;padding:.6rem 1rem;z-index:999}
+.skip-link:focus{left:8px;top:8px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--c-line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.12rem;font-weight:800;color:var(--c-primary);letter-spacing:.02em}
+.logo-mark{
+  width:36px;height:36px;flex:none;border-radius:11px;
+  background:linear-gradient(135deg,var(--c-primary),var(--c-primary-2));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;letter-spacing:0;
+}
+.main-nav ul{display:flex;gap:.35rem;align-items:center}
+.main-nav a{
+  display:block;padding:.5rem .8rem;border-radius:9px;font-size:.94rem;
+  color:var(--c-ink-2);font-weight:500;transition:.2s;
+}
+.main-nav a:hover{background:#eaf1f8;color:var(--c-primary)}
+.main-nav a:active{background:#dce9f5}
+.nav-toggle{
+  display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--c-line);
+  background:#fff;position:relative;
+}
+.nav-toggle span,.nav-toggle::before,.nav-toggle::after{
+  content:"";position:absolute;left:12px;right:12px;height:2px;background:var(--c-primary);border-radius:2px;transition:.25s;
+}
+.nav-toggle::before{top:14px}
+.nav-toggle span{top:21px}
+.nav-toggle::after{top:28px}
+.nav-toggle[aria-expanded="true"]::before{transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span{opacity:0}
+.nav-toggle[aria-expanded="true"]::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(115deg,#12243f 0%,#173a6b 48%,#0f5d8c 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 18%,rgba(224,138,44,.34),transparent 55%),
+             radial-gradient(circle at 12% 82%,rgba(93,196,255,.20),transparent 52%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;
+  gap:2.6rem;align-items:center;padding:4.2rem 0 4.6rem;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+  padding:.35rem .82rem;border-radius:999px;margin-bottom:1.1rem;color:#dceeff;
+}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--c-accent-2);display:block}
+.hero h1{font-size:clamp(1.75rem,3.6vw,2.7rem);margin-bottom:1rem}
+.hero h1 em{font-style:normal;color:var(--c-accent-2)}
+.hero-lead{color:#cfdcec;font-size:1.02rem;max-width:56ch;margin-bottom:1.7rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:1.9rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.78rem 1.5rem;border-radius:11px;font-weight:600;font-size:.95rem;transition:.2s;
+}
+.btn-accent{background:linear-gradient(135deg,var(--c-accent),var(--c-accent-2));color:#1a1206;box-shadow:0 8px 22px rgba(224,138,44,.34)}
+.btn-accent:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(224,138,44,.42)}
+.btn-ghost{border:1px solid rgba(255,255,255,.42);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-primary{background:var(--c-primary);color:#fff}
+.btn-primary:hover{background:var(--c-primary-2)}
+.btn-outline{border:1px solid var(--c-line);color:var(--c-ink-2);background:#fff}
+.btn-outline:hover{border-color:var(--c-primary);color:var(--c-primary)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:430px}
+.hero-stats b{display:block;font-size:1.45rem;color:#fff;line-height:1.2}
+.hero-stats span{font-size:.82rem;color:#a9bfd6}
+.hero-visual{position:relative}
+.hero-visual img{
+  border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.38);
+  border:1px solid rgba(255,255,255,.18);
+}
+.hero-float{
+  position:absolute;left:-14px;bottom:-18px;background:#fff;color:var(--c-ink);
+  border-radius:14px;padding:.8rem 1rem;box-shadow:var(--shadow);display:flex;gap:.7rem;align-items:center;
+  max-width:250px;
+}
+.hero-float b{display:block;font-size:.9rem}
+.hero-float small{color:var(--c-muted);font-size:.76rem}
+.hero-float .dot{
+  width:40px;height:40px;flex:none;border-radius:11px;background:#eef4fb;color:var(--c-primary);
+  display:grid;place-items:center;font-weight:800;font-size:.9rem;
+}
+
+/* Section shell */
+section{padding:3.4rem 0}
+.section-head{max-width:760px;margin-bottom:2.1rem}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.16em;
+  color:var(--c-primary-2);text-transform:uppercase;margin-bottom:.55rem;
+}
+.section-head h2{font-size:clamp(1.35rem,2.4vw,1.9rem);color:var(--c-primary)}
+.section-head p{color:var(--c-muted);font-size:.97rem;margin:0}
+.alt-bg{background:#fff}
+
+/* Intro / features */
+.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:start}
+.prose p{color:var(--c-ink-2);font-size:.98rem}
+.prose strong{color:var(--c-primary)}
+.fact-list{display:grid;gap:.85rem;margin-top:1.2rem}
+.fact-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.94rem;color:var(--c-ink-2)}
+.fact-list li::before{
+  content:"◆";color:var(--c-accent);font-size:.7rem;line-height:1.9;flex:none;
+}
+.feature-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.fcard{
+  background:var(--c-bg);border:1px solid var(--c-line);border-radius:var(--radius);
+  padding:1.35rem 1.25rem;transition:.25s;
+}
+.fcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9d9ea;background:#fff}
+.fcard h3{font-size:1.02rem;color:var(--c-primary);margin-bottom:.45rem}
+.fcard p{font-size:.88rem;color:var(--c-muted);margin:0}
+.fcard .ico{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:#e6eef8;color:var(--c-primary);font-weight:800;margin-bottom:.85rem;font-size:.9rem;
+}
+
+/* Filter bar */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  background:#fff;border:1px solid var(--c-line);border-radius:14px;padding:.75rem .9rem;
+  margin-bottom:1.6rem;box-shadow:var(--shadow-sm);
+}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  padding:.42rem 1rem;border-radius:999px;font-size:.87rem;font-weight:600;
+  border:1px solid var(--c-line);color:var(--c-ink-2);background:#fff;transition:.2s;
+}
+.chip:hover{border-color:var(--c-primary-2);color:var(--c-primary-2)}
+.chip[aria-pressed="true"],.chip.is-active{
+  background:var(--c-primary);border-color:var(--c-primary);color:#fff;
+}
+.searchbox{display:flex;align-items:center;gap:.5rem;border:1px solid var(--c-line);border-radius:10px;padding:.4rem .7rem;min-width:230px;background:#fbfdff}
+.searchbox input{border:none;background:transparent;font-size:.9rem;width:100%;outline:none;color:var(--c-ink);font-family:inherit}
+.searchbox input::placeholder{color:#9aa8ba}
+.filter-note{font-size:.84rem;color:var(--c-muted);margin-bottom:1rem}
+
+/* Work cards */
+.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem}
+.work-card{
+  background:#fff;border:1px solid var(--c-line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.28s;box-shadow:var(--shadow-sm);
+}
+.work-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c9d9ea}
+.work-card.is-hidden{display:none}
+.work-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dde6f0}
+.work-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.work-card:hover .work-thumb img{transform:scale(1.06)}
+.work-tag{
+  position:absolute;top:.75rem;left:.75rem;background:rgba(18,36,63,.86);color:#fff;
+  font-size:.76rem;padding:.24rem .7rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.work-body{padding:1.1rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.work-body h3{font-size:1.03rem;color:var(--c-primary);margin-bottom:.4rem}
+.work-body p{font-size:.89rem;color:var(--c-muted);flex:1}
+.work-meta{display:flex;align-items:center;gap:.5rem;margin-top:.8rem;font-size:.82rem;color:var(--c-muted)}
+.actions{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;font-size:.83rem;font-weight:600;
+  padding:.4rem .8rem;border-radius:9px;border:1px solid var(--c-line);color:var(--c-ink-2);transition:.2s;background:#fff;
+}
+.act:hover{border-color:var(--c-primary-2);color:var(--c-primary-2);background:#f2f8fd}
+.act.is-liked{background:#fdeef0;border-color:#f2b6bd;color:#c33a4a}
+.act.is-saved{background:#eef6ff;border-color:#a9c9ee;color:var(--c-primary)}
+.act[disabled]{opacity:.6;cursor:default}
+.empty-state{
+  display:none;text-align:center;padding:2.6rem 1rem;color:var(--c-muted);
+  border:1px dashed var(--c-line);border-radius:var(--radius);background:#fff;
+}
+.empty-state.show{display:block}
+
+/* Service list */
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
+.service{
+  background:#fff;border:1px solid var(--c-line);border-radius:var(--radius);padding:1.5rem;
+  position:relative;overflow:hidden;transition:.28s;
+}
+.service::before{
+  content:"";position:absolute;top:0;left:0;height:3px;width:100%;
+  background:linear-gradient(90deg,var(--c-primary),var(--c-accent));transform:scaleX(0);transform-origin:left;transition:.35s;
+}
+.service:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.service:hover::before{transform:scaleX(1)}
+.service h3{font-size:1.05rem;color:var(--c-primary)}
+.service p{font-size:.9rem;color:var(--c-muted)}
+.service .num{font-size:2.2rem;font-weight:800;color:#e4ecf5;line-height:1;letter-spacing:-.02em}
+.service ul{margin-top:.7rem;display:grid;gap:.4rem}
+.service li{font-size:.85rem;color:var(--c-ink-2);padding-left:1rem;position:relative}
+.service li::before{content:"·";position:absolute;left:.3rem;color:var(--c-accent);font-weight:800}
+
+/* Timeline / news */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem}
+.news-item{
+  background:#fff;border:1px solid var(--c-line);border-left:4px solid var(--c-primary-2);
+  border-radius:12px;padding:1.2rem 1.25rem;transition:.25s;
+}
+.news-item:hover{border-left-color:var(--c-accent);box-shadow:var(--shadow-sm);transform:translateX(3px)}
+.news-item time{font-size:.8rem;color:var(--c-accent);font-weight:700;letter-spacing:.04em}
+.news-item h3{font-size:1rem;color:var(--c-ink);margin:.4rem 0 .45rem}
+.news-item p{font-size:.88rem;color:var(--c-muted);margin:0}
+
+/* Team & testimonial */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.3rem}
+.team-card{background:#fff;border:1px solid var(--c-line);border-radius:var(--radius);padding:1.4rem;text-align:center;transition:.28s}
+.team-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.team-avatar{
+  width:76px;height:76px;border-radius:50%;margin:0 auto .8rem;overflow:hidden;
+  border:3px solid #e8f0f9;
+}
+.team-avatar img{width:100%;height:100%;object-fit:cover}
+.team-card h3{font-size:1rem;color:var(--c-primary);margin-bottom:.2rem}
+.team-card .role{font-size:.82rem;color:var(--c-accent);font-weight:600}
+.team-card p{font-size:.86rem;color:var(--c-muted);margin:.6rem 0 0}
+.author-btn{
+  margin-top:.9rem;font-size:.82rem;font-weight:600;color:var(--c-primary-2);
+  border:1px solid var(--c-line);border-radius:9px;padding:.36rem .8rem;transition:.2s;background:#fbfdff;
+}
+.author-btn:hover{background:var(--c-primary);color:#fff;border-color:var(--c-primary)}
+
+/* FAQ */
+.faq-list{display:grid;gap:.75rem;max-width:900px}
+.faq-item{background:#fff;border:1px solid var(--c-line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;padding:1rem 1.15rem;font-weight:600;font-size:.97rem;color:var(--c-primary);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:.2s;
+}
+.faq-q:hover{background:#f5f9fd}
+.faq-q .sign{font-size:1.15rem;color:var(--c-accent);transition:.25s;flex:none;line-height:1}
+.faq-q[aria-expanded="true"] .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.faq-a .inner{padding:0 1.15rem 1.1rem;font-size:.92rem;color:var(--c-ink-2)}
+
+/* CTA */
+.cta-band{
+  background:linear-gradient(115deg,#173a6b,#0f5d8c);color:#fff;border-radius:22px;
+  padding:2.6rem 2rem;text-align:center;position:relative;overflow:hidden;
+}
+.cta-band::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 88% 10%,rgba(224,138,44,.4),transparent 50%);pointer-events:none;
+}
+.cta-band>*{position:relative;z-index:2}
+.cta-band h2{color:#fff;font-size:clamp(1.35rem,2.4vw,1.85rem)}
+.cta-band p{color:#c9dcee;max-width:60ch;margin:0 auto 1.5rem}
+.cta-actions{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap}
+
+/* Footer */
+.site-footer{background:var(--c-dark);color:#b8c8da;padding:3rem 0 1.6rem;margin-top:3.4rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.9rem}
+.site-footer p,.site-footer li{font-size:.88rem;color:#9fb3c8;line-height:1.9}
+.site-footer a:hover{color:var(--c-accent-2)}
+.footer-logo{display:flex;align-items:center;gap:.55rem;font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:.8rem}
+.footer-bottom{
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  padding-top:1.4rem;font-size:.82rem;color:#7f94ab;
+}
+
+/* Floating */
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--c-primary);color:#fff;display:grid;place-items:center;font-size:1.05rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.to-top:hover{background:var(--c-primary-2)}
+.toast{
+  position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);
+  background:var(--c-dark);color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.88rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.28s;z-index:200;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(18,36,63,.6);display:grid;place-items:center;
+  padding:1.2rem;z-index:300;opacity:0;pointer-events:none;transition:.25s;overflow:auto;
+}
+.modal-mask.show{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:18px;max-width:440px;width:100%;padding:1.6rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);transform:translateY(14px);transition:.25s;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{color:var(--c-primary);font-size:1.1rem;margin-bottom:.5rem}
+.modal p{font-size:.9rem;color:var(--c-ink-2)}
+.modal-close{
+  float:right;font-size:1.3rem;line-height:1;color:var(--c-muted);padding:.2rem .4rem;border-radius:8px;
+}
+.modal-close:hover{background:#eef3f8;color:var(--c-primary)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem;padding:3.2rem 0 3.4rem}
+  .hero-stats{max-width:none}
+  .intro-grid{grid-template-columns:1fr;gap:1.8rem}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:1.6rem}
+}
+@media (max-width:768px){
+  section{padding:2.6rem 0}
+  .nav-toggle{display:block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--c-line);
+    box-shadow:0 14px 30px rgba(18,36,63,.12);display:none;padding:.6rem 4%;
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;align-items:stretch;gap:.2rem}
+  .main-nav a{padding:.75rem .8rem;font-size:.95rem;border-radius:8px}
+  .hero-float{left:8px;bottom:auto;top:-14px;transform:none}
+  .hero-stats{grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+  .feature-cards{grid-template-columns:1fr}
+  .filter-bar{flex-direction:column;align-items:stretch}
+  .searchbox{min-width:0}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-band{padding:2rem 1.2rem;border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="传媒影视传媒官网入口 首页">
+      <span class="logo-mark" aria-hidden="true">影</span>
+      <span>传媒影视传媒官网入口</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">
+      <span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#works">代表作品</a></li>
+        <li><a href="#services">业务服务</a></li>
+        <li><a href="#news">行业资讯</a></li>
+        <li><a href="#team">主创团队</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div>
+        <span class="hero-badge"><i aria-hidden="true"></i>影视传媒全链路服务 · 2026 年度更新</span>
+        <h1>传媒影视传媒官网入口，<em>一站式影视传媒</em>服务平台</h1>
+        <p class="hero-lead">从影视制作、发行宣发到IP孵化和版权运营，这里汇集影视传媒公司的官网资料、作品案例与团队介绍。访问传媒影视传媒官网入口，即可获取项目咨询、方案定制与合作对接的一手信息。</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#works">浏览代表作品</a>
+          <a class="btn btn-ghost" href="#contact">立即咨询合作</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>320+</b><span>累计影视项目</span></div>
+          <div><b>15年</b><span>行业深耕经验</span></div>
+          <div><b>40+</b><span>合作发行渠道</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=70" alt="影视传媒公司拍摄现场摄像机与导演监视器特写" width="900" height="600" loading="eager">
+        <div class="hero-float">
+          <span class="dot" aria-hidden="true">4K</span>
+          <div>
+            <b>全流程制作能力</b>
+            <small>剧本开发 · 拍摄 · 后期 · 发行</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">About Us</span>
+        <h2>关于我们：传媒影视传媒官网入口背后的专业团队</h2>
+        <p>以内容为核心、以技术为支撑，为影视项目提供稳定可靠的落地能力。</p>
+      </div>
+      <div class="intro-grid">
+        <div class="prose">
+          <p><strong>传媒影视传媒官网入口</strong>所呈现的，是一家专注影视内容生产的综合型影视传媒企业。公司自成立以来，始终围绕“讲好故事、做好作品”的经营理念，建立从前期策划、剧本打磨、拍摄执行、后期制作到发行宣发的完整业务链条。无论是院线电影、网络电影、电视剧集、微短剧，还是品牌宣传片与纪录片，均可在同一体系内完成高效协同。</p>
+          <p>在当下内容供给持续丰富的市场环境中，影视传媒企业的核心竞争力不再只是设备与规模，而是对题材判断、观众洞察和发行渠道的综合把握。我们通过标准化项目管理与创意工作室并行的工作模式，既保证交付节点可控，也让内容创作保留应有的表达空间。</p>
+          <p>站内展示的每一项作品与团队信息，均按真实业务方向整理，方便合作方、投资方与创作者快速了解我们的业务边界与协作方式。若您正在寻找可靠的影视传媒合作伙伴，可通过本页导航直接查看作品案例或提交项目咨询。</p>
+          <ul class="fact-list">
+            <li>覆盖院线级电影、网络剧集、品牌影像等多种内容形态</li>
+            <li>自有后期制作中心，支持调色、混音、特效与字幕本地化</li>
+            <li>与多家视频平台、电视台及海外发行渠道保持长期合作</li>
+            <li>提供项目立项评估、预算拆解与拍摄风险预案服务</li>
+          </ul>
+        </div>
+        <div class="feature-cards">
+          <article class="fcard">
+            <span class="ico" aria-hidden="true">01</span>
+            <h3>内容策划先行</h3>
+            <p>以市场数据与观众反馈指导选题，从故事大纲阶段即介入评估，降低项目不确定性。</p>
+          </article>
+          <article class="fcard">
+            <span class="ico" aria-hidden="true">02</span>
+            <h3>制作流程透明</h3>
+            <p>分镜、排期、预算与拍摄日志全程留痕，合作方可以按节点掌握项目推进状态。</p>
+          </article>
+          <article class="fcard">
+            <span class="ico" aria-hidden="true">03</span>
+            <h3>发行资源稳定</h3>
+            <p>长期对接视频平台、院线渠道与海外发行商，为作品匹配更合适的播出与变现路径。</p>
+          </article>
+          <article class="fcard">
+            <span class="ico" aria-hidden="true">04</span>
+            <h3>版权运营规范</h3>
+            <p>对素材授权、品牌植入与二次开发进行合规管理，保障内容资产长期价值。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Portfolio</span>
+        <h2>代表作品与影视制作案例</h2>
+        <p>按题材筛选，查看我们参与制作、发行与宣发的重点影视项目。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="chips" role="group" aria-label="按题材筛选作品">
+          <button class="chip is-active" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="film" aria-pressed="false">电影</button>
+          <button class="chip" data-filter="series" aria-pressed="false">剧集</button>
+          <button class="chip" data-filter="short" aria-pressed="false">微短剧</button>
+          <button class="chip" data-filter="brand" aria-pressed="false">品牌影像</button>
+        </div>
+        <div class="searchbox">
+          <label for="workSearch" class="sr-only" style="position:absolute;left:-9999px">搜索作品名称</label>
+          <input id="workSearch" type="search" placeholder="搜索作品名称或关键词…" autocomplete="off">
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">当前显示全部 6 个作品，点击标签或输入关键词可实时筛选。</p>
+
+      <div class="work-grid" id="workGrid">
+
+        <article class="work-card" data-cat="film" data-name="长夜将明 院线电影 悬疑">
+          <div class="work-thumb">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="电影《长夜将明》夜景街道拍摄场景剧照" loading="lazy" width="800" height="500">
+            <span class="work-tag">电影</span>
+          </div>
+          <div class="work-body">
+            <h3>《长夜将明》</h3>
+            <p>悬疑题材院线电影，公司承担联合制作与美术统筹，完成多场景夜戏调度与后期调色交付。</p>
+            <div class="work-meta"><span>2025 · 联合制作</span></div>
+            <div class="actions">
+              <button class="act like-btn" data-likes="128" type="button">♡ 点赞 128</button>
+              <button class="act save-btn" type="button">☆ 收藏</button>
+              <button class="act copy-btn" type="button">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="series" data-name="潮汐之城 都市剧集 现实题材">
+          <div class="work-thumb">
+            <img src="https://images.unsplash.com/photo-1518929458119-e5bf444c30f4?auto=format&fit=crop&w=800&q=70" alt="都市现实题材剧集《潮汐之城》城市天际线取景画面" loading="lazy" width="800" height="500">
+            <span class="work-tag">剧集</span>
+          </div>
+          <div class="work-body">
+            <h3>《潮汐之城》</h3>
+            <p>都市现实题材剧集，全案负责剧本顾问、拍摄执行与平台发行对接，项目分三季开发。</p>
+            <div class="work-meta"><span>2025 · 制作发行</span></div>
+            <div class="actions">
+              <button class="act like-btn" data-likes="96" type="button">♡ 点赞 96</button>
+              <button class="act save-btn" type="button">☆ 收藏</button>
+              <button class="act copy-btn" type="button">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="short" data-name="七日合伙人 微短剧 职场">
+          <div class="work-thumb">
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=70" alt="微短剧《七日合伙人》职场办公室竖屏拍摄现场" loading="lazy" width="800" height="500">
+            <span class="work-tag">微短剧</span>
+          </div>
+          <div class="work-body">
+            <h3>《七日合伙人》</h3>
+            <p>竖屏微短剧系列，10 天完成 30 集拍摄，采用轻量剧组与标准化剧本流程，上线首月播放破亿。</p>
+            <div class="work-meta"><span>2026 · 全案承制</span></div>
+            <div class="actions">
+              <button class="act like-btn" data-likes="214" type="button">♡ 点赞 214</button>
+              <button class="act save-btn" type="button">☆ 收藏</button>
+              <button class="act copy-btn" type="button">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="brand" data-name="山野之间 品牌宣传片 纪录片">
+          <div class="work-thumb">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=70" alt="品牌宣传片《山野之间》自然风光航拍镜头" loading="lazy" width="800" height="500">
+            <span class="work-tag">品牌影像</span>
+          </div>
+          <div class="work-body">
+            <h3>《山野之间》</h3>
+            <p>为户外生活品牌打造的形象宣传片，融合纪录片叙事与航拍语言，投放覆盖线上线下媒体矩阵。</p>
+            <div class="work-meta"><span>2025 · 品牌定制</span></div>
+            <div class="actions">
+              <button class="act like-btn" data-likes="67" type="button">♡ 点赞 67</button>
+              <button class="act save-btn" type="button">☆ 收藏</button>
+              <button class="act copy-btn" type="button">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="film" data-name="回声实验 科幻电影 特效">
+          <div class="work-thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="科幻电影《回声实验》特效合成与灯光装置画面" loading="lazy" width="800" height="500">
+            <span class="work-tag">电影</span>
+          </div>
+          <div class="work-body">
+            <h3>《回声实验》</h3>
+            <p>科幻短片与长片联动开发项目，后期团队独立完成视效合成、数字绘景与声音设计。</p>
+            <div class="work-meta"><span>2026 · 后期视效</span></div>
+            <div class="actions">
+              <button class="act like-btn" data-likes="152" type="button">♡ 点赞 152</button>
+              <button class="act save-btn" type="button">☆ 收藏</button>
+              <button class="act copy-btn" type="button">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="series" data-name="季风剧场 悬疑剧集 海外发行">
+          <div class="work-thumb">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" alt="剧集《季风剧场》雾中海岸取景的悬疑氛围画面" loading="lazy" width="800" height="500">
+            <span class="work-tag">剧集</span>
+          </div>
+          <div class="work-body">
+            <h3>《季风剧场》</h3>
+            <p>悬疑单元剧集，公司负责海外发行打包与多语种字幕本地化，已进入东南亚多个平台目录。</p>
+            <div class="work-meta"><span>2026 · 海外发行</span></div>
+            <div class="actions">
+              <button class="act like-btn" data-likes="83" type="button">♡ 点赞 83</button>
+              <button class="act save-btn" type="button">☆ 收藏</button>
+              <button class="act copy-btn" type="button">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="empty-state" id="emptyState">没有找到匹配的作品，请尝试更换关键词或选择“全部”标签。</div>
+    </div>
+  </section>
+
+  <section id="services" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Services</span>
+        <h2>影视传媒核心业务服务</h2>
+        <p>围绕影视项目全生命周期，提供可拆分、可组合的专业服务模块。</p>
+      </div>
+      <div class="service-grid">
+        <article class="service">
+          <span class="num" aria-hidden="true">01</span>
+          <h3>影视制作</h3>
+          <p>从创意提案到成片交付，覆盖前期策划、分镜设计、剧组组建与现场拍摄执行。</p>
+          <ul>
+            <li>院线电影与网络电影</li>
+            <li>剧集与微短剧承制</li>
+            <li>纪录片与人物专题</li>
+          </ul>
+        </article>
+        <article class="service">
+          <span class="num" aria-hidden="true">02</span>
+          <h3>发行与宣发</h3>
+          <p>结合作品调性与目标受众，制定平台上线、院线排片与社交媒体传播组合方案。</p>
+          <ul>
+            <li>视频平台版权对接</li>
+            <li>海外发行与本地化</li>
+            <li>短视频物料矩阵投放</li>
+          </ul>
+        </article>
+        <article class="service">
+          <span class="num" aria-hidden="true">03</span>
+          <h3>后期制作</h3>
+          <p>自有后期中心提供剪辑、调色、混音、特效与字幕包装的一体化交付能力。</p>
+          <ul>
+            <li>4K 调色与母版输出</li>
+            <li>视效合成与数字绘景</li>
+            <li>多语种字幕与配音</li>
+          </ul>
+        </article>
+        <article class="service">
+          <span class="num" aria-hidden="true">04</span>
+          <h3>IP 孵化运营</h3>
+          <p>围绕原创故事与人物形象，开展系列化开发、版权授权与衍生内容规划。</p>
+          <ul>
+            <li>原创剧本库建设</li>
+            <li>系列化内容开发</li>
+            <li>版权管理与授权合作</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Insights</span>
+        <h2>行业资讯与影视传媒动态</h2>
+        <p>关注内容市场趋势、制作技术演进与发行渠道变化，为项目决策提供参考。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-item">
+          <time datetime="2026-11-18">2026-11-18</time>
+          <h3>微短剧进入精品化阶段，制作标准持续提升</h3>
+          <p>随着平台分账规则与审核标准趋于完善，微短剧正从“快节奏上线”转向“剧本与制作并重”，标准化流程成为承制方的重要能力。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-10-29">2026-10-29</time>
+          <h3>虚拟制片技术降低实景成本，提升拍摄弹性</h3>
+          <p>LED 虚拟摄制棚在都市剧与科幻题材中的应用逐渐成熟，可在同一空间完成多场景切换，显著缩短转场时间。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-10-09">2026-10-09</time>
+          <h3>海外发行窗口期前移，剧集出海节奏加快</h3>
+          <p>多语种字幕与本地化配音的同步制作，正在成为影视传媒公司拓展海外市场的常规配置。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-09-21">2026-09-21</time>
+          <h3>品牌影像需求增长，企业内容向故事化演进</h3>
+          <p>越来越多品牌选择以纪录片式叙事替代传统广告片，真实人物与场景成为内容传播的关键要素。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-09-05">2026-09-05</time>
+          <h3>影视项目预算管理趋于精细，前期评估更受重视</h3>
+          <p>投资方普遍要求在立项前完成剧本完成度、拍摄周期与发行回报的多维评估，专业影视传媒团队的价值进一步凸显。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-08-16">2026-08-16</time>
+          <h3>内容版权保护意识增强，授权流程更加规范</h3>
+          <p>从素材授权到成片二次开发，清晰的版权链条正在成为影视项目顺利发行与长期运营的基础条件。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Team</span>
+        <h2>主创团队与项目协作网络</h2>
+        <p>稳定的核心团队与灵活的外部协作方式，共同保障项目质量与交付节奏。</p>
+      </div>
+      <div class="team-grid">
+        <article class="team-card">
+          <div class="team-avatar">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=70" alt="影视传媒制片人林知远个人肖像" loading="lazy" width="200" height="200">
+          </div>
+          <h3>林知远</h3>
+          <span class="role">总制片人</span>
+          <p>负责项目立项评估、预算统筹与发行资源协调，主导多部院线及网络影视作品。</p>
+          <button class="author-btn" data-author="林知远｜总制片人。拥有十五年影视项目管理经验，擅长在创意表达与制作成本之间建立可行平衡，长期负责院线电影与剧集项目的全流程统筹。" type="button">查看简介</button>
+        </article>
+        <article class="team-card">
+          <div class="team-avatar">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=70" alt="影视传媒导演与编剧苏曼个人肖像" loading="lazy" width="200" height="200">
+          </div>
+          <h3>苏曼</h3>
+          <span class="role">导演 / 编剧</span>
+          <p>专注都市现实与悬疑题材创作，注重人物细节与镜头语言的克制表达。</p>
+          <button class="author-btn" data-author="苏曼｜导演 / 编剧。以细腻的人物刻画见长，参与开发的都市现实与悬疑题材作品在多个平台取得稳定口碑。" type="button">查看简介</button>
+        </article>
+        <article class="team-card">
+          <div class="team-avatar">
+            <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=200&q=70" alt="影视传媒后期总监周叙个人肖像" loading="lazy" width="200" height="200">
+          </div>
+          <h3>周叙</h3>
+          <span class="role">后期总监</span>
+          <p>统筹剪辑、调色与视效工作，熟悉多平台交付规格与母版输出标准。</p>
+          <button class="author-btn" data-author="周叙｜后期总监。负责后期制作中心的流程管理与技术标准制定，主导多个项目的调色与视效合成交付。" type="button">查看简介</button>
+        </article>
+        <article class="team-card">
+          <div class="team-avatar">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=70" alt="影视传媒发行总监何瑞霖个人肖像" loading="lazy" width="200" height="200">
+          </div>
+          <h3>何瑞霖</h3>
+          <span class="role">发行总监</span>
+          <p>负责平台版权对接与海外发行打包，熟悉多语种本地化与窗口期安排。</p>
+          <button class="author-btn" data-author="何瑞霖｜发行总监。长期对接视频平台与海外发行渠道，负责作品上线节奏、物料投放与版权谈判。" type="button">查看简介</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>合作常见问题</h2>
+        <p>关于影视传媒合作流程、周期与费用，这里整理了最常被问到的问题。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" type="button">
+            <span>影视传媒官网入口可以查询哪些信息？</span>
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="inner">通过本页面，可以了解公司的业务范围、代表作品、主创团队、行业资讯与合作联系方式。如需深度资料，可提交项目咨询，我们会提供更完整的方案文件。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" type="button">
+            <span>影视制作项目的常规周期是多久？</span>
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="inner">品牌宣传片通常为 4 至 8 周；微短剧按集数与拍摄天数计算，一般 6 至 12 周；剧集与电影项目则需结合剧本开发强度与发行窗口综合排期，通常不少于 6 个月。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" type="button">
+            <span>发行与宣发服务如何收费？</span>
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="inner">一般根据项目类型、发行渠道数量与物料工作量进行组合报价，可采用固定服务费、分账合作或两者结合的方式，具体方案在项目评估后确定。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" type="button">
+            <span>是否接受联合制作或投资合作？</span>
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="inner">我们欢迎与投资方、品牌方及内容团队开展联合制作。合作前会提供项目评估、预算拆解与版权分配建议，确保各方权责清晰。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" type="button">
+            <span>后期制作是否可以单独外包？</span>
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="inner">可以。剪辑、调色、混音、特效与字幕本地化均支持单项或组合委托，独立于整包制作业务。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt-bg">
+    <div class="container">
+      <div class="cta-band">
+        <h2>开启您的影视传媒项目合作</h2>
+        <p>无论您需要影视制作承制、发行宣发支持还是版权运营建议，欢迎通过以下入口与我们取得联系，获取针对性的项目方案。</p>
+        <div class="cta-actions">
+          <a class="btn btn-accent" href="mailto:media@example.com">发送项目咨询</a>
+          <button class="btn btn-ghost" id="copyMail" type="button">复制联系邮箱</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <span class="logo-mark" aria-hidden="true">影</span>
+          <span>传媒影视传媒官网入口</span>
+        </div>
+        <p>专注影视内容生产与发行服务的综合型影视传媒企业，提供电影、剧集、微短剧与品牌影像的一站式解决方案。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#works">代表作品</a></li>
+          <li><a href="#services">业务服务</a></li>
+          <li><a href="#news">行业资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>业务方向</h3>
+        <ul>
+          <li>影视制作承制</li>
+          <li>发行与宣发</li>
+          <li>后期制作中心</li>
+          <li>IP 孵化运营</li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系方式</h3>
+        <ul>
+          <li>邮箱：media@example.com</li>
+          <li>工作日：09:30 - 18:30</li>
+          <li>地址：影视文创产业园 B 座</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 传媒影视传媒官网入口 版权所有</span>
+      <span>影视传媒 · 影视制作 · 影视发行 · 影视宣发</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部" type="button">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗" type="button">×</button>
+    <h3 id="modalTitle">团队简介</h3>
+    <p id="modalBody"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 作品筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.work-card'));
+  var searchInput = document.getElementById('workSearch');
+  var filterNote = document.getElementById('filterNote');
+  var emptyState = document.getElementById('emptyState');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (currentFilter === 'all') || (card.dataset.cat === currentFilter);
+      var nameOk = !kw || card.dataset.name.toLowerCase().indexOf(kw) !== -1;
+      if(catOk && nameOk){
+        card.classList.remove('is-hidden');
+        visible++;
+      }else{
+        card.classList.add('is-hidden');
+      }
+    });
+    emptyState.classList.toggle('show', visible === 0);
+    filterNote.textContent = visible > 0
+      ? '当前显示 ' + visible + ' 个作品，点击标签或输入关键词可实时筛选。'
+      : '未找到匹配作品，请调整筛选条件或更换关键词。';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 / 收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var liked = likeBtn.classList.toggle('is-liked');
+      var base = parseInt(likeBtn.dataset.likes, 10);
+      var now = liked ? base + 1 : base;
+      likeBtn.textContent = (liked ? '♥ 已赞 ' : '♡ 点赞 ') + now;
+      showToast(liked ? '已为该作品点赞' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('is-saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏夹' : '已取消收藏');
+      return;
+    }
+    var copyBtn = e.target.closest('.copy-btn');
+    if(copyBtn){
+      var card = copyBtn.closest('.work-card');
+      var title = card ? card.querySelector('h3').textContent.trim() : '';
+      var link = location.origin + location.pathname + '#works';
+      copyText(link);
+      showToast('已复制“' + title + '”页面链接');
+      return;
+    }
+  });
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
+    }else{
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(err){}
+    document.body.removeChild(ta);
+  }
+
+  /* 复制联系邮箱 */
+  var copyMail = document.getElementById('copyMail');
+  copyMail.addEventListener('click', function(){
+    copyText('media@example.com');
+    showToast('已复制联系邮箱：media@example.com');
+  });
+
+  /* 作者信息弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  var modalClose = document.getElementById('modalClose');
+
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.author-btn');
+    if(btn){
+      var info = btn.dataset.author || '';
+      var parts = info.split('｜');
+      modalTitle.textContent = parts[0] || '团队简介';
+      modalBody.textContent = parts[1] || info;
+      modalMask.classList.add('show');
+      modalClose.focus();
+    }
+  });
+  function closeModal(){ modalMask.classList.remove('show'); }
+  modalClose.addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){ if(e.target === modalMask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* FAQ 展开折叠 */
+  var faqBtns = Array.prototype.slice.call(document.querySelectorAll('.faq-q'));
+  faqBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var panel = btn.nextElementSibling;
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.style.maxHeight = expanded ? '0px' : panel.scrollHeight + 'px';
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"传媒影视传媒官网入口",
+  "url":"https://www.example-media.com/",
+  "description":"传媒影视传媒官网入口，提供影视制作、影视发行、影视宣传与IP孵化的一站式影视传媒服务。",
+  "email":"media@example.com",
+  "areaServed":"CN",
+  "knowsAbout":["影视制作","影视发行","影视宣发","后期制作","IP孵化"],
+  "makesOffer":[
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"影视制作承制"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"发行与宣发"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"后期制作"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"IP孵化运营"}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"传媒影视传媒官网入口",
+  "url":"https://www.example-media.com/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example-media.com/#works",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+</body>
+  </html>
